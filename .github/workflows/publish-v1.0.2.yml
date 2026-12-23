@@ -1,0 +1,23 @@
+name: Publish v1.0.2
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create release if missing
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view v1.0.2 >/dev/null 2>&1; then
+            echo "v1.0.2 already exists"
+            exit 0
+          fi
+          gh release create v1.0.2 --target "$GITHUB_SHA" --title "v1.0.2" --notes "Handle a saved Seymour ratio with a height of 0 so setup does not crash with ZeroDivisionError."
