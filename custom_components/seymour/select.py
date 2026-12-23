@@ -18,8 +18,10 @@ from .types import SeymourEntryData
 _LOG = logging.getLogger(__name__)
 
 
-def _aspect_ratio_value(width: float, height: float) -> float:
+def _aspect_ratio_value(width: float, height: float) -> float | None:
     """Return a rounded numeric aspect ratio for comparison."""
+    if height == 0:
+        return None
     return round(width / height, 3)
 
 

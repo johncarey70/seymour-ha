@@ -9,6 +9,8 @@ from pydantic import BaseModel, ConfigDict, computed_field
 
 def _format_aspect_ratio(width: float, height: float) -> str:
     """Format an aspect ratio like 2.40:1."""
+    if height == 0:
+        return "unknown"
     ratio = width / height
     return f"{ratio:.2f}:1"
 
